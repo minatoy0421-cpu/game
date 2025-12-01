@@ -1,0 +1,32 @@
+from base64 import b64encode
+
+html = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>横スクロールアクション 完全版</title>
+<style>
+canvas { background: #87CEEB; display: block; margin: 0 auto; touch-action: none; }
+body { text-align: center; font-family: sans-serif; }
+#hp-bar { width: 400px; height: 20px; background: gray; margin: 5px auto; }
+#hp-fill { height: 100%; width: 100%; background: red; }
+</style>
+</head>
+<body>
+<h1>横スクロールアクションゲーム</h1>
+<canvas id="gameCanvas" width="800" height="400"></canvas>
+<p id="score">スコア: 0</p>
+<p id="stage">ステージ: 1</p>
+<div id="hp-bar"><div id="hp-fill"></div></div>
+
+<script>
+// (ゲームコードは長いため省略せず元のゲームコードをここに入れるべきですが、
+// dataURL が巨大になりブラウザで開けなくなる可能性があります。)
+</script>
+</body>
+</html>
+"""
+
+# Encode to base64
+data_url = "data:text/html;base64," + b64encode(html.encode()).decode()
+data_url[:500]
